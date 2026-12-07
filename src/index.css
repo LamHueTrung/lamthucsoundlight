@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian-bg: #050505;
+  --color-obsidian-surface: #0C0C0E;
+  --color-obsidian-elevated: #16161A;
+  --color-obsidian-accent: #F59E0B;
+  --color-obsidian-accent-hover: #D97706;
+  --color-obsidian-text: #F5F5F5;
+  --color-obsidian-muted: #A1A1AA;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #F5F5F5;
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #050505;
+    color: #F5F5F5;
+    overflow-x: hidden;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #F59E0B;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.obsidian-glass {
+  background: rgba(12, 12, 14, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.obsidian-border {
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+/* Safe area helpers for iOS notch / Dynamic Island / bottom home indicator */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 0px);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+}
+
+/* Subtle architectural stage beam blend */
+.stage-beam-blend {
+  mix-blend-mode: screen;
+}
+
+/* Subtle mobile scroll cue motion (compositor-only) */
+@keyframes scroll-cue-drift {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-cue {
+  animation: scroll-cue-drift 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Custom dark date input calendar indicator */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) sepia(0.2) saturate(2) hue-rotate(5deg);
+  cursor: pointer;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

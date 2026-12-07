@@ -1,0 +1,6 @@
+{
+  "name": "Obsidian Stage — Âm Thanh & Ánh Sáng Sự Kiện",
+  "description": "Hệ thống thiết kế, dự toán chi phí và đặt lịch dịch vụ âm thanh ánh sáng tiệc cưới, sinh nhật, khai trương và sự kiện chuyên nghiệp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
