@@ -12,7 +12,7 @@ const links = [
 </script>
 
 <template>
-  <footer class="border-t border-white/10 bg-[#050505] pb-24 pt-14 lg:pb-14">
+  <footer class="border-t border-white/10 bg-[#09090B] pb-24 pt-14 lg:pb-14">
     <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
       <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
         <div class="md:col-span-5">

@@ -67,3 +67,13 @@ export function scrollToTarget(target: string | HTMLElement, offset = -72): void
     window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   }
 }
+
+export function scrollToY(top: number, duration = 0.9): void {
+  const safeTop = Math.max(0, top);
+  if (lenisInstance) {
+    lenisInstance.scrollTo(safeTop, { duration });
+  } else {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: safeTop, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  }
+}

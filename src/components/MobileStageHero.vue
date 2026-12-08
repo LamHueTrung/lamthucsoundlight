@@ -1,244 +1,298 @@
 <script setup lang="ts">
-import { ArrowRight, ChevronDown, Phone } from 'lucide-vue-next';
-import { MOBILE_INTRO_SCENE, type MobileStoryChapter } from '@/data/mobileChapters';
-import { useMobileScrollytelling } from '@/composables/useMobileScrollytelling';
-import { useQuoteEstimator } from '@/composables/useQuoteEstimator';
-import { useToast } from '@/composables/useToast';
-import { scrollToTarget } from '@/composables/useSmoothScroll';
-import { ref } from 'vue';
-import MobileChapterIndicator from './MobileChapterIndicator.vue';
-import StageStoryContent from './StageStoryContent.vue';
-import MobileStageNavigation from './MobileStageNavigation.vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowRight, PhoneCall, Sparkles } from 'lucide-vue-next';
+import { scrollToTarget, scrollToY } from '@/composables/useSmoothScroll';
+import { HERO_REEL_FRAMES } from '@/data/heroReel';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const props = defineProps<{
   revealed: boolean;
 }>();
 
-const runwayRef = ref<HTMLElement | null>(null);
-
-const {
-  chapters,
-  scrollProgress,
-  activeSceneIndex,
-  activeChapter,
-  sceneTransforms,
-  hasScrolled,
-  reducedMotion,
-  jumpToScene,
-} = useMobileScrollytelling(runwayRef);
-
-const { selectEventCategory, selectPackage } = useQuoteEstimator();
-const { pushToast } = useToast();
-
-function handleExploreChapter(chapter: MobileStoryChapter): void {
-  selectEventCategory(chapter.category);
-  selectPackage(chapter.recommendedPackageId);
-  pushToast(
-    `Đã chọn chủ đề ${chapter.eventTitle}`,
-    'Bảng dự toán đã cập nhật gói dịch vụ phù hợp.',
-    'info',
-    2600
-  );
-  scrollToTarget('#packages', -60);
+interface MobileFramedChapter {
+  id: string;
+  indexLabel: string;
+  tag: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  objectPosition: string;
+  specs: { label: string; value: string }[];
+  ctaLabel: string;
+  ctaTarget: string;
+  scrollRatio: number;
 }
+
+const CHAPTERS: MobileFramedChapter[] = [
+  {
+    id: 'm-opening',
+    indexLabel: '01',
+    tag: 'SÂN KHẤU & ÁNH SÁNG',
+    title: 'Giàn Par LED đuổi màu & 4 Moving Head Beam 295',
+    description:
+      'Tạo luồng tia sắc nét, nổi khối không gian sân khấu và đồng bộ cảnh sáng theo từng khoảnh khắc sự kiện.',
+    image: '/assets/aistudio/2aOboRHpwtz760HTKCeWHSPmUdzszdIAGclZDK5I_d885939e.jpg',
+    alt: 'Giàn đèn Par LED đuổi màu và 4 đèn Moving Head Beam 295 thực tế',
+    objectPosition: '50% 35%',
+    specs: [
+      { label: 'Đèn nền', value: '6–8 Par LED' },
+      { label: 'Quét tia', value: '04 Beam 295' },
+    ],
+    ctaLabel: 'Dự toán chi phí ngay',
+    ctaTarget: '#packages',
+    scrollRatio: 0,
+  },
+  {
+    id: 'm-audio',
+    indexLabel: '02',
+    tag: 'ÂM THANH LINE ARRAY',
+    title: 'Loa Line Array LC.AUDIO & Mixer số MIDAS',
+    description:
+      'Phủ âm dày, giọng MC trong rõ, chống hú tự động cho tiệc gia đình đến sân khấu ngoài trời 500–600 khách.',
+    image: '/assets/aistudio/2aOboRHpx9LfvkOvdQoSSfxCI2oQIn2IALCSrJBo_008f9731.jpg',
+    alt: 'Hệ thống loa Line Array, Sub đôi và bàn Mixer kỹ thuật số MIDAS',
+    objectPosition: '50% 50%',
+    specs: [
+      { label: 'Công suất', value: '3.2–8kW RMS' },
+      { label: 'Bàn trộn', value: 'MIDAS Digital' },
+    ],
+    ctaLabel: 'Xem cấu hình âm thanh',
+    ctaTarget: '#services',
+    scrollRatio: 0.34,
+  },
+  {
+    id: 'm-wedding',
+    indexLabel: '03',
+    tag: 'TIỆC CƯỚI & LỄ ĐÀI',
+    title: 'Moving Head Beam SVT tôn da chuẩn quay chụp',
+    description:
+      'Ánh sáng lễ đài cân chỉnh chuẩn nhiệt độ màu giúp ảnh và video tiệc cưới trong trẻo, sang trọng.',
+    image: '/assets/aistudio/2aOboRHpxN3RKnXBAcxsymq5xEYuTDGpiey62nxY_f687b8c4.jpg',
+    alt: 'Sân khấu tiệc cưới với đèn Moving Head Beam SVT và Par LED',
+    objectPosition: '50% 45%',
+    specs: [
+      { label: 'Điều khiển', value: 'DMX MA2' },
+      { label: 'Hiệu ứng', value: 'Khói mỏng' },
+    ],
+    ctaLabel: 'Xem công trình cưới hỏi',
+    ctaTarget: '#projects',
+    scrollRatio: 0.67,
+  },
+  {
+    id: 'm-ops',
+    indexLabel: '04',
+    tag: 'NGHỆ SĨ & VẬN HÀNH',
+    title: 'Đồng hành cùng Nghệ sĩ · Kỹ thuật viên trực bàn 100%',
+    description:
+      'Được tin chọn tại các sự kiện lớn như Phiên Chợ 5G MobiFone cùng nghệ sĩ Ngô Kiến Huy. Lắp đặt trước 3 tiếng, trọn gói từ 6.800.000 ₫.',
+    image: '/assets/aistudio/2aOboRHpx7T1n11uB6GVoaHbwU9MDbABMFJh4AvQ_2e6ef6b6.jpg',
+    alt: 'Đội ngũ Lâm Thức Sound & Light đồng hành cùng nghệ sĩ Ngô Kiến Huy tại sự kiện thực tế',
+    objectPosition: '50% 25%',
+    specs: [
+      { label: 'Trọn gói từ', value: '6.800.000 ₫' },
+      { label: 'Trực bàn', value: 'Xuyên suốt' },
+    ],
+    ctaLabel: 'Nhận báo giá nhanh',
+    ctaTarget: '#packages',
+    scrollRatio: 0.98,
+  },
+];
+
+const runwayRef = ref<HTMLElement | null>(null);
+const scrollProgress = ref(0);
+const reducedMotion = ref(false);
+
+const activeFrameIndex = computed(() => {
+  const total = HERO_REEL_FRAMES.length;
+  return Math.min(total - 1, Math.floor(scrollProgress.value * total));
+});
+
+const activeFrame = computed(() => HERO_REEL_FRAMES[activeFrameIndex.value] ?? HERO_REEL_FRAMES[0]);
+
+const activeIndex = computed(() => activeFrame.value.chapterIndex);
+
+const activeChapter = computed(() => CHAPTERS[activeIndex.value] ?? CHAPTERS[0]);
+
+function jumpToFrame(frameIdx: number): void {
+  const runway = runwayRef.value;
+  if (!runway) return;
+  const maxScroll = Math.max(0, runway.offsetHeight - window.innerHeight);
+  const ratio = frameIdx / HERO_REEL_FRAMES.length + 0.01;
+  scrollToY(runway.offsetTop + maxScroll * Math.min(0.99, ratio), 0.65);
+}
+
+function jumpToChapter(idx: number): void {
+  const runway = runwayRef.value;
+  if (!runway) return;
+  const maxScroll = Math.max(0, runway.offsetHeight - window.innerHeight);
+  const ratio = CHAPTERS[idx]?.scrollRatio ?? 0;
+  scrollToY(runway.offsetTop + maxScroll * ratio, 0.75);
+}
+
+let st: ScrollTrigger | null = null;
+
+onMounted(() => {
+  reducedMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!runwayRef.value || reducedMotion.value) return;
+
+  st = ScrollTrigger.create({
+    trigger: runwayRef.value,
+    start: 'top top',
+    end: 'bottom bottom',
+    scrub: true,
+    onUpdate: (self) => {
+      scrollProgress.value = self.progress;
+    },
+  });
+});
+
+onUnmounted(() => {
+  st?.kill();
+  st = null;
+});
 </script>
 
 <template>
-  <div class="bg-[#050505]">
-    <!-- True Multi-Scene Cinematic Mobile Scrollytelling Runway (400svh = 4 Smoothly Scrubbed Real-Photo Scenes) -->
+  <div
+    ref="runwayRef"
+    class="relative bg-transparent"
+    :class="reducedMotion ? 'min-h-screen' : 'h-[300vh]'"
+  >
     <div
-      ref="runwayRef"
-      class="relative w-full bg-[#050505]"
-      :class="reducedMotion ? 'min-h-[100svh]' : 'h-[400svh]'"
+      class="sticky top-0 flex h-[100svh] w-full flex-col justify-between overflow-hidden bg-transparent px-4 pb-5 pt-20 transition-opacity duration-500"
+      :class="props.revealed ? 'opacity-100' : 'opacity-0'"
     >
+      <!-- Subtle Ambient Gold Glow Behind Stage Frame -->
       <div
-        class="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#050505] transition-opacity duration-700"
-        :class="props.revealed ? 'opacity-100' : 'opacity-0'"
-      >
-        <!-- REAL PHOTOGRAPHIC SCENE STACK (Scrubbed Cross-Dissolve + Cinematic Dolly, ZERO Fake Vector/Neon Blobs) -->
-        <div class="absolute inset-0 bg-[#050505]">
-          <!-- Scene 0: Full-Bleed Portrait Real Stage Rig (Starlight Ceiling + Truss + 6 Par LED + 4 Beam + Audio Rack) -->
-          <div
-            class="absolute inset-0 will-change-transform origin-center"
-            :style="{
-              transform: `scale(${sceneTransforms.intro.scale.toFixed(4)})`,
-            }"
-          >
-            <img
-              :src="MOBILE_INTRO_SCENE.image"
-              :alt="MOBILE_INTRO_SCENE.imageAlt"
-              referrerpolicy="no-referrer"
-              fetchpriority="high"
-              decoding="async"
-              class="h-full w-full object-cover select-none"
-              :style="{ objectPosition: MOBILE_INTRO_SCENE.objectPosition }"
-            />
-          </div>
+        class="pointer-events-none absolute inset-x-0 top-16 h-64 bg-[radial-gradient(ellipse_at_50%_40%,rgba(245,158,11,0.18)_0%,rgba(9,9,11,0)_72%)]"
+        aria-hidden="true"
+      />
 
-          <!-- Scenes 1, 2, 3: Real Event Photographs Cross-Dissolving 1:1 with Finger Scroll -->
-          <div
-            v-for="(chapter, idx) in chapters"
-            :key="`photo-${chapter.id}`"
-            class="absolute inset-0 will-change-transform origin-center"
-            :style="{
-              opacity: sceneTransforms.chapters[idx].photoOpacity.toFixed(3),
-              transform: `scale(${sceneTransforms.chapters[idx].scale.toFixed(4)})`,
-            }"
-          >
-            <img
-              :src="chapter.image"
-              :alt="chapter.imageAlt"
-              referrerpolicy="no-referrer"
-              loading="eager"
-              decoding="async"
-              class="h-full w-full object-cover select-none"
-              :style="{ objectPosition: chapter.objectPosition }"
-            />
-          </div>
+      <!-- Top Chapter Header & Progress -->
+      <div class="relative z-10 flex items-center justify-between gap-3">
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#F59E0B]">
+          <Sparkles class="h-3.5 w-3.5" />
+          <span>{{ activeChapter.tag }}</span>
         </div>
 
-        <!-- Editorial Vignette Scrims: Crystal Clear Stage Photography in Upper 62%, Rich Contrast Below -->
-        <div
-          class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#050505]/80 via-[#050505]/30 to-transparent"
-          aria-hidden="true"
-        />
-        <div
-          class="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#050505] via-[#050505]/80 to-transparent"
-          aria-hidden="true"
-        />
-
-        <!-- FOREGROUND EDITORIAL LAYER (Safe-Area Aware for iOS Notch & Dynamic Island) -->
-        <div
-          class="relative z-10 flex h-full w-full flex-col justify-between px-5 pt-[calc(env(safe-area-inset-top,0px)+4.1rem)] pb-[max(env(safe-area-inset-bottom,0px),24px)]"
-        >
-          <!-- Minimalist Hairline Progress Header -->
-          <MobileChapterIndicator
-            :active-chapter="activeChapter"
-            :progress="scrollProgress"
-          />
-
-          <!-- Right-Edge Vertical Chapter Rail -->
-          <div class="pointer-events-auto absolute right-2 top-1/2 z-20 -translate-y-1/2">
-            <MobileStageNavigation
-              :active-scene-index="activeSceneIndex"
-              @select-scene="jumpToScene"
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5">
+            <button
+              v-for="(ch, idx) in CHAPTERS"
+              :key="ch.id"
+              type="button"
+              :aria-label="`Chương ${ch.indexLabel}`"
+              class="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
+              :class="activeIndex === idx ? 'w-5 bg-[#F59E0B]' : 'w-1.5 bg-white/25'"
+              @click="jumpToChapter(idx)"
             />
           </div>
-
-          <!-- Lower Story Stage (One Scene Visible at a Time, Continuously Scrubbed) -->
-          <div class="relative min-h-[250px]">
-            <!-- INTRO SCENE 0 CONTENT -->
-            <div
-              class="absolute inset-x-0 bottom-0 will-change-transform"
-              :class="activeSceneIndex === 0 ? 'pointer-events-auto' : 'pointer-events-none'"
-              :style="{
-                opacity: sceneTransforms.intro.opacity.toFixed(3),
-                transform: `translate3d(0, ${sceneTransforms.intro.textY.toFixed(1)}px, 0)`,
-              }"
-            >
-              <div class="space-y-3 pr-8">
-                <p class="text-xs font-medium tracking-[0.16em] text-[#F59E0B]">
-                  {{ MOBILE_INTRO_SCENE.kicker }}
-                </p>
-                <h1 class="text-[clamp(1.85rem,8vw,2.4rem)] font-semibold leading-[1.12] tracking-tight text-[#F5F5F5]">
-                  {{ MOBILE_INTRO_SCENE.headline }}
-                </h1>
-                <p class="text-xs leading-relaxed text-[#D4D4D8]">
-                  {{ MOBILE_INTRO_SCENE.subline }}
-                </p>
-
-                <div class="flex items-center gap-2.5 pt-2">
-                  <button
-                    type="button"
-                    class="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-4 text-sm font-semibold text-[#050505] transition-transform duration-150 active:scale-[0.97] active:bg-[#D97706] cursor-pointer"
-                    @click="scrollToTarget('#packages', -60)"
-                  >
-                    <span>Dự toán ngay</span>
-                    <ArrowRight class="h-4 w-4 shrink-0" />
-                  </button>
-
-                  <a
-                    href="tel:0769373467"
-                    class="inline-flex h-12 items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-[#0C0C0E]/80 px-4 text-xs font-medium text-[#F5F5F5] backdrop-blur-md transition-transform duration-150 active:scale-[0.97]"
-                  >
-                    <Phone class="h-4 w-4 text-[#F59E0B]" />
-                    <span>Gọi ngay</span>
-                  </a>
-                </div>
-
-                <!-- Auto-Hiding Scroll Hint -->
-                <div
-                  v-if="!hasScrolled && !reducedMotion"
-                  class="flex items-center gap-1.5 pt-2 text-[11px] font-medium tracking-[0.18em] text-[#A1A1AA]"
-                  aria-hidden="true"
-                >
-                  <span>CUỘN ĐỂ KHÁM PHÁ</span>
-                  <ChevronDown class="h-3.5 w-3.5 text-[#F59E0B] animate-scroll-cue" />
-                </div>
-              </div>
-            </div>
-
-            <!-- CHAPTERS 01, 02, 03 CONTENT (1:1 Scrubbed Crossfade & Parallax) -->
-            <StageStoryContent
-              v-for="(chapter, idx) in chapters"
-              :key="`story-${chapter.id}`"
-              :chapter="chapter"
-              :opacity="sceneTransforms.chapters[idx].opacity"
-              :translate-y="sceneTransforms.chapters[idx].textY"
-              :is-active="activeSceneIndex === idx + 1"
-              @explore="handleExploreChapter"
-            />
-          </div>
+          <span class="font-mono text-xs font-semibold text-[#F5F5F5] tabular-nums">
+            {{ activeChapter.indexLabel }} / 04
+          </span>
         </div>
       </div>
-    </div>
 
-    <!-- Clean Editorial Conversion Bridge Into Services & Estimator -->
-    <div class="border-t border-white/10 bg-[#050505] px-5 py-12">
-      <p class="text-xs font-medium tracking-[0.14em] text-[#F59E0B]">
-        Lâm Thức Sound & Light
-      </p>
-      <h2 class="mt-2.5 text-2xl font-semibold leading-snug text-[#F5F5F5]">
-        Tư vấn cấu hình & báo giá nhanh qua điện thoại
-      </h2>
-      <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-        Tính chi phí trực tuyến theo số bàn tiệc hoặc gọi trực tiếp kỹ thuật viên để nhận sơ đồ bố trí ánh sáng và âm thanh cho rạp tiệc của bạn.
-      </p>
-
-      <div class="mt-6 flex flex-col gap-3">
-        <button
-          type="button"
-          class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-5 text-sm font-semibold text-[#050505] transition-transform duration-150 active:scale-[0.98] active:bg-[#D97706] cursor-pointer"
-          @click="scrollToTarget('#packages', -60)"
+      <!-- UPPER HALF: FRAMED CINEMATIC 12-PHOTO STAGE REEL (Zero Text Overlap) -->
+      <div class="relative z-10 mt-3 w-full flex-1 min-h-0">
+        <div
+          class="relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[#111114] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.95)]"
         >
-          <span>DỰ TOÁN CHI PHÍ NGAY</span>
-          <ArrowRight class="h-4 w-4" />
-        </button>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <a
-            href="tel:0769373467"
-            class="inline-flex h-12 items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-[#0C0C0E] px-3 font-mono text-xs font-semibold text-[#F5F5F5] tabular-nums transition-transform duration-150 active:scale-[0.98]"
+          <img
+            v-for="(frame, idx) in HERO_REEL_FRAMES"
+            :key="frame.id"
+            :src="frame.image"
+            :alt="frame.alt"
+            referrerpolicy="no-referrer"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover transition-all duration-300 ease-out will-change-transform select-none"
+            :style="{
+              objectPosition: frame.objectPosition,
+              opacity: activeFrameIndex === idx ? 1 : 0,
+              transform: activeFrameIndex === idx ? 'scale(1.02)' : 'scale(1.07)',
+            }"
+          />
+          <!-- Subtle inner top rim highlight -->
+          <div
+            class="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10"
+            aria-hidden="true"
+          />
+          <!-- Bottom Reel Caption & 12-Frame Counter -->
+          <div
+            class="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2"
           >
-            <Phone class="h-3.5 w-3.5 text-[#F59E0B]" />
-            <span>076.937.3467</span>
-          </a>
-          <a
-            href="tel:0879635979"
-            class="inline-flex h-12 items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-[#0C0C0E] px-3 font-mono text-xs font-semibold text-[#F5F5F5] tabular-nums transition-transform duration-150 active:scale-[0.98]"
-          >
-            <Phone class="h-3.5 w-3.5 text-[#F59E0B]" />
-            <span>087.963.5979</span>
-          </a>
+            <div
+              class="inline-flex max-w-[76%] items-center gap-1.5 rounded-full border border-white/15 bg-[#09090B]/85 px-2.5 py-1 text-[10px] font-medium text-[#F5F5F5]"
+            >
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F59E0B]" />
+              <span class="truncate">{{ activeFrame.caption }}</span>
+            </div>
+            <span
+              class="rounded-full border border-white/15 bg-[#09090B]/85 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#F59E0B] tabular-nums"
+            >
+              {{ String(activeFrameIndex + 1).padStart(2, '0') }} / {{ HERO_REEL_FRAMES.length }}
+            </span>
+          </div>
         </div>
 
-        <button
-          type="button"
-          class="inline-flex h-11 w-full items-center justify-center rounded-lg text-xs font-medium text-[#A1A1AA] transition-colors active:text-[#F5F5F5] cursor-pointer"
-          @click="scrollToTarget('#projects', -60)"
-        >
-          Xem công trình thực tế →
-        </button>
+        <!-- 12-Photo Mini Scrub Strip -->
+        <div class="mt-2 flex items-center gap-1 px-0.5">
+          <button
+            v-for="(frame, idx) in HERO_REEL_FRAMES"
+            :key="`bar-${frame.id}`"
+            type="button"
+            :aria-label="`Xem ảnh ${idx + 1}: ${frame.caption}`"
+            class="h-1 flex-1 rounded-full transition-colors duration-200 cursor-pointer"
+            :class="activeFrameIndex === idx ? 'bg-[#F59E0B]' : 'bg-white/20'"
+            @click="jumpToFrame(idx)"
+          />
+        </div>
+      </div>
+
+      <!-- LOWER HALF: CLEAN FEATURE CALLOUT CARD -->
+      <div class="relative z-10 mt-3.5 rounded-2xl border border-white/10 bg-[#111114]/95 p-4">
+        <h1 class="text-lg font-semibold leading-snug tracking-tight text-[#F5F5F5]">
+          {{ activeChapter.title }}
+        </h1>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">
+          {{ activeChapter.description }}
+        </p>
+
+        <div class="mt-3 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-3">
+          <div
+            v-for="spec in activeChapter.specs"
+            :key="spec.label"
+            class="rounded-lg bg-white/[0.03] px-2.5 py-1.5"
+          >
+            <div class="text-[10px] text-[#A1A1AA]">{{ spec.label }}</div>
+            <div class="mt-0.5 font-mono text-xs font-semibold text-[#F5F5F5] tabular-nums">
+              {{ spec.value }}
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3.5 flex items-center gap-2">
+          <button
+            type="button"
+            class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#F59E0B] px-4 text-xs font-semibold text-[#09090B] transition-colors active:bg-[#D97706] cursor-pointer"
+            @click="scrollToTarget(activeChapter.ctaTarget)"
+          >
+            <span>{{ activeChapter.ctaLabel }}</span>
+            <ArrowRight class="h-3.5 w-3.5" />
+          </button>
+
+          <a
+            href="tel:0769373467"
+            class="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-[#18181B] px-3.5 text-xs font-medium text-[#F5F5F5]"
+          >
+            <PhoneCall class="h-3.5 w-3.5 text-[#F59E0B]" />
+            <span>Gọi ngay</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>

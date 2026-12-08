@@ -74,7 +74,7 @@ function handleUpgradePackage(): void {
 </script>
 
 <template>
-  <section id="packages" class="border-t border-white/10 bg-[#050505] py-20 sm:py-28">
+  <section id="packages" class="border-t border-white/10 bg-[#09090B]/55 py-20 sm:py-28">
     <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
       <!-- Section Header -->
       <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -104,8 +104,8 @@ function handleUpgradePackage(): void {
             class="h-10 rounded-lg px-4 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer"
             :class="
               selectedEventCategory === tab.id
-                ? 'bg-[#F59E0B] text-[#050505] font-semibold'
-                : 'bg-[#0C0C0E] text-[#A1A1AA] border border-white/10 hover:text-[#F5F5F5]'
+                ? 'bg-[#F59E0B] text-[#09090B] font-semibold'
+                : 'bg-[#111114] text-[#A1A1AA] border border-white/10 hover:text-[#F5F5F5]'
             "
             @click="selectEventCategory(tab.id)"
           >
@@ -138,8 +138,8 @@ function handleUpgradePackage(): void {
                 class="flex w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-xl border p-5 transition-colors duration-150 md:w-auto md:max-w-none"
                 :class="
                   selectedPackageId === pkg.id
-                    ? 'border-[#F59E0B] bg-[#0C0C0E]'
-                    : 'border-white/10 bg-[#0C0C0E] hover:border-white/25'
+                    ? 'border-[#F59E0B] bg-[#111114]'
+                    : 'border-white/10 bg-[#111114] hover:border-white/25'
                 "
               >
                 <div>
@@ -191,7 +191,7 @@ function handleUpgradePackage(): void {
                   class="mt-6 h-10 w-full rounded-lg text-xs font-semibold transition-colors duration-150 cursor-pointer"
                   :class="
                     selectedPackageId === pkg.id
-                      ? 'bg-[#F59E0B] text-[#050505] hover:bg-[#D97706]'
+                      ? 'bg-[#F59E0B] text-[#09090B] hover:bg-[#D97706]'
                       : 'border border-white/15 bg-[#16161A] text-[#F5F5F5] hover:border-[#F59E0B]/60 hover:text-[#F59E0B]'
                   "
                   @click="handleSelectPackage(pkg.id, pkg.name)"
@@ -203,7 +203,7 @@ function handleUpgradePackage(): void {
           </div>
 
           <!-- STEP B: Event Parameters (Date, Tables, Days, Delivery Zone) -->
-          <div class="rounded-xl border border-white/10 bg-[#0C0C0E] p-6">
+          <div class="rounded-xl border border-white/10 bg-[#111114] p-6">
             <h3 class="text-lg font-semibold text-[#F5F5F5]">
               2. Thông số quy mô & lịch tổ chức
             </h3>
@@ -317,7 +317,7 @@ function handleUpgradePackage(): void {
               <button
                 v-if="recommendedUpgradePackage"
                 type="button"
-                class="h-9 shrink-0 rounded-lg bg-[#F59E0B] px-3.5 text-xs font-semibold text-[#050505] transition-colors hover:bg-[#D97706] whitespace-nowrap cursor-pointer"
+                class="h-9 shrink-0 rounded-lg bg-[#F59E0B] px-3.5 text-xs font-semibold text-[#09090B] transition-colors hover:bg-[#D97706] whitespace-nowrap cursor-pointer"
                 @click="handleUpgradePackage"
               >
                 Chuyển sang {{ recommendedUpgradePackage.name.split('—')[0].trim() }}
@@ -336,7 +336,7 @@ function handleUpgradePackage(): void {
                   :class="
                     deliveryZoneId === zone.id
                       ? 'border-[#F59E0B] bg-[#16161A]'
-                      : 'border-white/10 bg-[#050505]/60 hover:border-white/25'
+                      : 'border-white/10 bg-[#09090B]/60 hover:border-white/25'
                   "
                   @click="deliveryZoneId = zone.id"
                 >
@@ -355,7 +355,7 @@ function handleUpgradePackage(): void {
           </div>
 
           <!-- STEP C: Equipment Add-ons Checkboxes with Quantity Steppers -->
-          <div class="rounded-xl border border-white/10 bg-[#0C0C0E] p-6">
+          <div class="rounded-xl border border-white/10 bg-[#111114] p-6">
             <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 class="text-lg font-semibold text-[#F5F5F5]">
@@ -366,7 +366,7 @@ function handleUpgradePackage(): void {
                 </p>
               </div>
 
-              <div class="flex flex-wrap items-center gap-1 rounded-lg bg-[#050505] p-1 border border-white/10">
+              <div class="flex flex-wrap items-center gap-1 rounded-lg bg-[#09090B] p-1 border border-white/10">
                 <button
                   v-for="tab in addonFilterTabs"
                   :key="tab.id"

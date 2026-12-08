@@ -47,7 +47,7 @@ const emit = defineEmits<{
       <div class="pt-2">
         <button
           type="button"
-          class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-5 text-sm font-semibold text-[#050505] transition-transform duration-150 active:scale-[0.97] active:bg-[#D97706] cursor-pointer"
+          class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-5 text-sm font-semibold text-[#09090B] transition-transform duration-150 active:scale-[0.97] active:bg-[#D97706] cursor-pointer"
           @click="emit('explore', chapter)"
         >
           <span>{{ chapter.ctaLabel }}</span>

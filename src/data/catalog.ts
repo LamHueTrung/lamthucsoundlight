@@ -229,10 +229,10 @@ export const PROJECT_CASES: ProjectCase[] = [
     dateLabel: 'Tháng 11, 2026',
     guestCapacity: '500 khách',
     tableCount: 45,
-    image: '/assets/aistudio/2aOboRHpx9LfvkOvdQoSSfxCI2oQIn2IALCSrJBo_008f9731.jpg',
+    image: '/assets/aistudio/2aOboRHpx7T1n11uB6GVoaHbwU9MDbABMFJh4AvQ_2e6ef6b6.jpg',
     gallery: [
-      '/assets/aistudio/2aOboRHpx9LfvkOvdQoSSfxCI2oQIn2IALCSrJBo_008f9731.jpg',
       '/assets/aistudio/2aOboRHpx7T1n11uB6GVoaHbwU9MDbABMFJh4AvQ_2e6ef6b6.jpg',
+      '/assets/aistudio/2aOboRHpx9LfvkOvdQoSSfxCI2oQIn2IALCSrJBo_008f9731.jpg',
       '/assets/aistudio/2aOboRHpxGKMimLUZLpBho89bHxiOfezPBd5Ka5g_a2486df0.jpg',
     ],
     summary:

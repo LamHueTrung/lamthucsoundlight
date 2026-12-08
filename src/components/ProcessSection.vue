@@ -38,7 +38,7 @@ onUnmounted(() => {
   <section
     id="process"
     ref="sectionRef"
-    class="border-t border-white/10 bg-[#050505] py-20 sm:py-28"
+    class="border-t border-white/10 bg-[#09090B]/55 py-20 sm:py-28"
   >
     <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
       <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -60,7 +60,7 @@ onUnmounted(() => {
         <div
           v-for="step in PROCESS_STEPS"
           :key="step.number"
-          class="process-card flex flex-col justify-between bg-[#0C0C0E] p-6 sm:p-7"
+          class="process-card flex flex-col justify-between bg-[#111114] p-6 sm:p-7"
         >
           <div>
             <div class="flex items-center justify-between gap-2">

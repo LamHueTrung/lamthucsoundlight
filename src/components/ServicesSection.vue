@@ -46,7 +46,7 @@ onUnmounted(() => {
   <section
     id="services"
     ref="sectionRef"
-    class="border-t border-white/10 bg-[#050505] py-20 sm:py-28"
+    class="border-t border-white/10 bg-[#09090B]/55 py-20 sm:py-28"
   >
     <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
       <!-- Editorial Section Header -->
@@ -76,8 +76,8 @@ onUnmounted(() => {
             class="group flex w-full items-start gap-4 border-b border-white/10 px-4 py-5 text-left transition-colors duration-150 cursor-pointer"
             :class="
               activeServiceId === service.id
-                ? 'bg-[#0C0C0E] text-[#F5F5F5]'
-                : 'bg-transparent text-[#A1A1AA] hover:bg-[#0C0C0E]/60 hover:text-[#F5F5F5]'
+                ? 'bg-[#111114] text-[#F5F5F5]'
+                : 'bg-transparent text-[#A1A1AA] hover:bg-[#111114]/60 hover:text-[#F5F5F5]'
             "
             @click="activeServiceId = service.id"
           >
@@ -109,7 +109,7 @@ onUnmounted(() => {
         </div>
 
         <!-- Right Specification Detail Panel -->
-        <div class="lg:col-span-7 rounded-xl border border-white/10 bg-[#0C0C0E] p-6 sm:p-8">
+        <div class="lg:col-span-7 rounded-xl border border-white/10 bg-[#111114] p-6 sm:p-8">
           <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-white/10 pb-5">
             <div>
               <p class="font-mono text-xs text-[#F59E0B]">

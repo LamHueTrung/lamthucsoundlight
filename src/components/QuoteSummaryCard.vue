@@ -81,7 +81,7 @@ function handleReset(): void {
 
 <template>
   <div
-    class="rounded-xl border border-white/10 bg-[#0C0C0E]"
+    class="rounded-xl border border-white/10 bg-[#111114]"
     :class="props.inDrawer ? 'p-5' : 'p-6 sm:p-7'"
   >
     <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
@@ -110,7 +110,7 @@ function handleReset(): void {
       </p>
       <button
         type="button"
-        class="mt-5 inline-flex h-10 items-center justify-center rounded-lg bg-[#F59E0B] px-4 text-xs font-semibold text-[#050505] transition-colors hover:bg-[#D97706] cursor-pointer"
+        class="mt-5 inline-flex h-10 items-center justify-center rounded-lg bg-[#F59E0B] px-4 text-xs font-semibold text-[#09090B] transition-colors hover:bg-[#D97706] cursor-pointer"
         @click="selectPackage('pkg-signature')"
       >
         Chọn Gói Sân Khấu Chuẩn
@@ -235,7 +235,7 @@ function handleReset(): void {
       <div class="flex flex-col gap-2.5">
         <button
           type="button"
-          class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-5 text-sm font-semibold text-[#050505] transition-colors duration-150 hover:bg-[#D97706] cursor-pointer"
+          class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-5 text-sm font-semibold text-[#09090B] transition-colors duration-150 hover:bg-[#D97706] cursor-pointer"
           @click="handleProceed"
         >
           <span>Đặt lịch với cấu hình này</span>

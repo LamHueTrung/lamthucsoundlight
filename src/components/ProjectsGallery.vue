@@ -40,6 +40,32 @@ const filteredProjects = computed(() => {
   return PROJECT_CASES.filter((item) => item.category === activeFilter.value);
 });
 
+interface FlatPhotoItem {
+  src: string;
+  project: ProjectCase;
+  photoIndex: number;
+}
+
+const allRealPhotos = computed<FlatPhotoItem[]>(() => {
+  const seen = new Set<string>();
+  const list: FlatPhotoItem[] = [];
+  for (const project of filteredProjects.value) {
+    const photos = project.gallery && project.gallery.length > 0 ? project.gallery : [project.image];
+    photos.forEach((src, idx) => {
+      if (!seen.has(src)) {
+        seen.add(src);
+        list.push({ src, project, photoIndex: idx });
+      }
+    });
+  }
+  return list;
+});
+
+function openProjectAtPhoto(project: ProjectCase, photoIdx: number): void {
+  selectedProject.value = project;
+  activePhotoIndex.value = photoIdx;
+}
+
 const modalGallery = computed<string[]>(() => {
   if (!selectedProject.value) return [];
   if (selectedProject.value.gallery && selectedProject.value.gallery.length > 0) {
@@ -131,7 +157,7 @@ onUnmounted(() => {
   <section
     id="projects"
     ref="sectionRef"
-    class="border-t border-white/10 bg-[#050505] py-16 sm:py-28"
+    class="border-t border-white/10 bg-[#09090B]/75 py-16 sm:py-24"
   >
     <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
       <!-- Header + Interactive Filter Controls -->
@@ -149,7 +175,7 @@ onUnmounted(() => {
         </div>
 
         <div
-          class="flex items-center gap-1 overflow-x-auto rounded-xl border border-white/10 bg-[#0C0C0E] p-1"
+          class="flex items-center gap-1 overflow-x-auto rounded-xl border border-white/10 bg-[#111114] p-1"
           role="tablist"
           aria-label="Lọc công trình theo loại sự kiện"
         >
@@ -177,7 +203,7 @@ onUnmounted(() => {
         <article
           v-for="project in filteredProjects"
           :key="project.id"
-          class="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0C0C0E] transition-transform duration-200 hover:-translate-y-0.5 hover:border-white/20"
+          class="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#111114] transition-transform duration-200 hover:-translate-y-0.5 hover:border-white/20"
         >
           <!-- Real Event Photography 4:3 with Resilient Fallback -->
           <button
@@ -191,12 +217,12 @@ onUnmounted(() => {
               :alt="project.title"
               referrerpolicy="no-referrer"
               loading="lazy"
-              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
               @error="handleImageError(project.id)"
             />
             <div
               v-else
-              class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#16161A] to-[#050505] p-6 text-center"
+              class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#16161A] to-[#09090B] p-6 text-center"
             >
               <SlidersHorizontal class="h-8 w-8 text-[#F59E0B]/70" />
               <p class="mt-3 text-sm font-medium text-[#F5F5F5]">{{ project.title }}</p>
@@ -204,7 +230,7 @@ onUnmounted(() => {
             </div>
 
             <div
-              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/75 via-transparent to-transparent"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/75 via-transparent to-transparent"
             />
           </button>
 
@@ -256,6 +282,53 @@ onUnmounted(() => {
       </div>
     </div>
 
+    <!-- FULL-BLEED EDGE-TO-EDGE REAL PHOTOGRAPHY WALL (ALL 16+ REAL PHOTOS) -->
+    <div class="mt-14 w-full">
+      <div class="mx-auto mb-5 flex max-w-[1280px] items-end justify-between px-5 sm:px-8">
+        <div>
+          <p class="font-mono text-xs font-medium tracking-[0.16em] text-[#F59E0B] tabular-nums">
+            THƯ VIỆN TRÀN VIỀN · {{ allRealPhotos.length }} ẢNH THỰC TẾ
+          </p>
+          <h3 class="mt-1.5 text-xl sm:text-2xl font-semibold text-[#F5F5F5]">
+            Khoảnh khắc sân khấu &amp; thiết bị thi công thực tế
+          </h3>
+        </div>
+        <span class="hidden sm:inline-block text-xs text-[#A1A1AA]">
+          Bấm vào từng ảnh để xem phóng to
+        </span>
+      </div>
+
+      <div class="grid w-full grid-cols-2 gap-1.5 px-1.5 sm:grid-cols-3 sm:gap-2 sm:px-2 lg:grid-cols-4">
+        <button
+          v-for="(item, idx) in allRealPhotos"
+          :key="item.src"
+          type="button"
+          class="group relative aspect-[4/3] w-full overflow-hidden bg-[#111114] text-left cursor-pointer"
+          :class="idx === 0 || idx === 5 ? 'sm:col-span-2 sm:aspect-[16/9]' : ''"
+          @click="openProjectAtPhoto(item.project, item.photoIndex)"
+        >
+          <img
+            :src="item.src"
+            :alt="item.project.title"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+            class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          />
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/85 via-transparent to-transparent opacity-80 transition-opacity duration-200 group-hover:opacity-100"
+          />
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 p-3 sm:p-4">
+            <p class="text-[10px] font-medium uppercase tracking-wider text-[#F59E0B]">
+              {{ item.project.categoryLabel }}
+            </p>
+            <p class="mt-0.5 line-clamp-1 text-xs sm:text-sm font-medium text-[#F5F5F5]">
+              {{ item.project.title }}
+            </p>
+          </div>
+        </button>
+      </div>
+    </div>
+
     <!-- Project Real Photo Lightbox & Specification Modal -->
     <Teleport to="body">
       <Transition
@@ -274,20 +347,20 @@ onUnmounted(() => {
           :aria-label="selectedProject.title"
           @click.self="selectedProject = null"
         >
-          <div class="max-h-[92svh] w-full max-w-3xl overflow-y-auto rounded-xl border border-white/15 bg-[#0C0C0E] shadow-2xl">
+          <div class="max-h-[92svh] w-full max-w-3xl overflow-y-auto rounded-xl border border-white/15 bg-[#111114] shadow-2xl">
             <!-- Active High-Res Real Photograph Viewer -->
-            <div class="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-[#050505]">
+            <div class="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-[#09090B]">
               <img
                 :src="activeModalImage"
                 :alt="`${selectedProject.title} — ảnh thực tế ${activePhotoIndex + 1}`"
                 referrerpolicy="no-referrer"
-                class="h-full w-full object-contain bg-[#050505]"
+                class="h-full w-full object-contain bg-[#09090B]"
               />
 
               <!-- Close Button -->
               <button
                 type="button"
-                class="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#050505]/85 text-[#F5F5F5] transition-colors hover:bg-[#16161A] cursor-pointer"
+                class="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#09090B]/85 text-[#F5F5F5] transition-colors hover:bg-[#16161A] cursor-pointer"
                 aria-label="Đóng chi tiết công trình"
                 @click="selectedProject = null"
               >
@@ -298,7 +371,7 @@ onUnmounted(() => {
               <template v-if="modalGallery.length > 1">
                 <button
                   type="button"
-                  class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-[#050505]/80 text-[#F5F5F5] transition-colors hover:border-[#F59E0B]/60 cursor-pointer"
+                  class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-[#09090B]/80 text-[#F5F5F5] transition-colors hover:border-[#F59E0B]/60 cursor-pointer"
                   aria-label="Ảnh trước"
                   @click="stepModalPhoto(-1)"
                 >
@@ -306,13 +379,13 @@ onUnmounted(() => {
                 </button>
                 <button
                   type="button"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-[#050505]/80 text-[#F5F5F5] transition-colors hover:border-[#F59E0B]/60 cursor-pointer"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-[#09090B]/80 text-[#F5F5F5] transition-colors hover:border-[#F59E0B]/60 cursor-pointer"
                   aria-label="Ảnh tiếp theo"
                   @click="stepModalPhoto(1)"
                 >
                   <ChevronRight class="h-5 w-5" />
                 </button>
-                <div class="absolute bottom-3 right-3 rounded-md bg-[#050505]/80 px-2.5 py-1 font-mono text-xs text-[#F5F5F5] tabular-nums">
+                <div class="absolute bottom-3 right-3 rounded-md bg-[#09090B]/80 px-2.5 py-1 font-mono text-xs text-[#F5F5F5] tabular-nums">
                   {{ activePhotoIndex + 1 }} / {{ modalGallery.length }}
                 </div>
               </template>
@@ -321,7 +394,7 @@ onUnmounted(() => {
             <!-- Interactive Real Photo Thumbnail Strip -->
             <div
               v-if="modalGallery.length > 1"
-              class="flex gap-2 overflow-x-auto border-y border-white/10 bg-[#050505] px-4 py-3"
+              class="flex gap-2 overflow-x-auto border-y border-white/10 bg-[#09090B] px-4 py-3"
             >
               <button
                 v-for="(src, idx) in modalGallery"
@@ -406,7 +479,7 @@ onUnmounted(() => {
                 </button>
                 <button
                   type="button"
-                  class="h-11 rounded-lg bg-[#F59E0B] px-5 text-sm font-semibold text-[#050505] transition-colors hover:bg-[#D97706] cursor-pointer"
+                  class="h-11 rounded-lg bg-[#F59E0B] px-5 text-sm font-semibold text-[#09090B] transition-colors hover:bg-[#D97706] cursor-pointer"
                   @click="applyProjectToQuote(selectedProject)"
                 >
                   Áp dụng cấu hình này vào dự toán

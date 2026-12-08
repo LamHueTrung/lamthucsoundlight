@@ -268,7 +268,7 @@ function startNewBooking(): void {
 </script>
 
 <template>
-  <section id="booking" class="border-t border-white/10 bg-[#050505] py-16 sm:py-28">
+  <section id="booking" class="border-t border-white/10 bg-[#09090B]/55 py-16 sm:py-28">
     <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
       <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
@@ -287,14 +287,14 @@ function startNewBooking(): void {
         <div class="flex flex-wrap items-center gap-2.5">
           <a
             href="tel:0769373467"
-            class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-4 font-mono text-sm font-semibold text-[#050505] tabular-nums transition-transform duration-150 hover:bg-[#D97706] active:scale-[0.98]"
+            class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-4 font-mono text-sm font-semibold text-[#09090B] tabular-nums transition-transform duration-150 hover:bg-[#D97706] active:scale-[0.98]"
           >
             <PhoneCall class="h-4 w-4 shrink-0" />
             <span>076.937.3467</span>
           </a>
           <a
             href="tel:0879635979"
-            class="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#0C0C0E] px-4 font-mono text-sm font-semibold text-[#F5F5F5] tabular-nums transition-colors duration-150 hover:border-[#F59E0B]/60 active:scale-[0.98]"
+            class="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#111114] px-4 font-mono text-sm font-semibold text-[#F5F5F5] tabular-nums transition-colors duration-150 hover:border-[#F59E0B]/60 active:scale-[0.98]"
           >
             <Phone class="h-4 w-4 shrink-0 text-[#F59E0B]" />
             <span>087.963.5979</span>
@@ -304,7 +304,7 @@ function startNewBooking(): void {
 
       <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
         <!-- Left: Booking Form or Confirmation Receipt -->
-        <div class="lg:col-span-7 rounded-xl border border-white/10 bg-[#0C0C0E] p-5 sm:p-8">
+        <div class="lg:col-span-7 rounded-xl border border-white/10 bg-[#111114] p-5 sm:p-8">
           <!-- Confirmed Receipt State with Direct Phone / SMS / Zalo Actions -->
           <div v-if="confirmedBooking" class="space-y-6">
             <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
@@ -337,7 +337,7 @@ function startNewBooking(): void {
               <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 <a
                   :href="`tel:${form.preferredHotline}`"
-                  class="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-3.5 text-xs font-semibold text-[#050505] transition-colors hover:bg-[#D97706] active:scale-[0.98]"
+                  class="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-3.5 text-xs font-semibold text-[#09090B] transition-colors hover:bg-[#D97706] active:scale-[0.98]"
                 >
                   <PhoneCall class="h-4 w-4 shrink-0" />
                   <span class="font-mono tabular-nums">Gọi {{ activeHotlineObj.display }}</span>
@@ -345,7 +345,7 @@ function startNewBooking(): void {
 
                 <a
                   :href="confirmedSmsHref"
-                  class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#0C0C0E] px-3.5 text-xs font-medium text-[#F5F5F5] transition-colors hover:border-[#F59E0B]/60 active:scale-[0.98]"
+                  class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#111114] px-3.5 text-xs font-medium text-[#F5F5F5] transition-colors hover:border-[#F59E0B]/60 active:scale-[0.98]"
                 >
                   <MessageSquare class="h-4 w-4 shrink-0 text-[#F59E0B]" />
                   <span>Gửi đơn qua SMS</span>
@@ -355,7 +355,7 @@ function startNewBooking(): void {
                   :href="activeZaloHref"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#0C0C0E] px-3.5 text-xs font-medium text-[#F5F5F5] transition-colors hover:border-[#F59E0B]/60 active:scale-[0.98]"
+                  class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#111114] px-3.5 text-xs font-medium text-[#F5F5F5] transition-colors hover:border-[#F59E0B]/60 active:scale-[0.98]"
                   @click="copyAndPrepareZalo()"
                 >
                   <ExternalLink class="h-4 w-4 shrink-0 text-[#F59E0B]" />
@@ -436,7 +436,7 @@ function startNewBooking(): void {
               </p>
               <button
                 type="button"
-                class="h-9 rounded-lg bg-[#F59E0B] px-3.5 text-xs font-semibold text-[#050505] hover:bg-[#D97706] whitespace-nowrap cursor-pointer"
+                class="h-9 rounded-lg bg-[#F59E0B] px-3.5 text-xs font-semibold text-[#09090B] hover:bg-[#D97706] whitespace-nowrap cursor-pointer"
                 @click="selectPackage('pkg-signature')"
               >
                 Chọn Gói Sân Khấu Chuẩn
@@ -456,7 +456,7 @@ function startNewBooking(): void {
                     :class="
                       form.preferredHotline === line.id
                         ? 'border-[#F59E0B] bg-[#F59E0B]/15 text-[#F5F5F5]'
-                        : 'border-white/10 bg-[#0C0C0E] text-[#A1A1AA] hover:text-[#F5F5F5]'
+                        : 'border-white/10 bg-[#111114] text-[#A1A1AA] hover:text-[#F5F5F5]'
                     "
                     @click="form.preferredHotline = line.id"
                   >
@@ -476,7 +476,7 @@ function startNewBooking(): void {
                     :class="
                       form.contactMethod === method.id
                         ? 'border-[#F59E0B] bg-[#F59E0B]/15 text-[#F5F5F5]'
-                        : 'border-white/10 bg-[#0C0C0E] text-[#A1A1AA] hover:text-[#F5F5F5]'
+                        : 'border-white/10 bg-[#111114] text-[#A1A1AA] hover:text-[#F5F5F5]'
                     "
                     @click="form.contactMethod = method.id"
                   >
@@ -552,7 +552,7 @@ function startNewBooking(): void {
                     v-for="win in CALLBACK_WINDOWS"
                     :key="win"
                     :value="win"
-                    class="bg-[#0C0C0E]"
+                    class="bg-[#111114]"
                   >
                     {{ win }}
                   </option>
@@ -597,7 +597,7 @@ function startNewBooking(): void {
                     v-for="opt in categoryOptions"
                     :key="opt.id"
                     :value="opt.id"
-                    class="bg-[#0C0C0E]"
+                    class="bg-[#111114]"
                   >
                     {{ opt.label }}
                   </option>
@@ -666,7 +666,7 @@ function startNewBooking(): void {
               <button
                 type="submit"
                 :disabled="isSubmitting || !hasValidPackage"
-                class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-6 text-sm font-semibold text-[#050505] transition-colors hover:bg-[#D97706] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-6 text-sm font-semibold text-[#09090B] transition-colors hover:bg-[#D97706] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap cursor-pointer"
               >
                 <Loader2 v-if="isSubmitting" class="h-4 w-4 animate-spin" />
                 <span>{{ isSubmitting ? 'Đang tạo mã giữ lịch...' : 'Xác nhận đặt lịch' }}</span>
@@ -678,7 +678,7 @@ function startNewBooking(): void {
         <!-- Right: Synced Configuration Summary & Direct Phone Card -->
         <div class="lg:col-span-5 space-y-6">
           <!-- Direct Contact Block with Official Logo & Real Hotlines -->
-          <div class="rounded-xl border border-white/10 bg-[#0C0C0E] p-6">
+          <div class="rounded-xl border border-white/10 bg-[#111114] p-6">
             <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
               <div>
                 <p class="text-xs font-medium text-[#F59E0B]">Liên hệ số điện thoại trực tiếp</p>
@@ -710,7 +710,7 @@ function startNewBooking(): void {
                 <div class="flex items-center gap-1.5">
                   <a
                     :href="`tel:${line.id}`"
-                    class="inline-flex h-9 items-center gap-1 rounded-md bg-[#F59E0B] px-3 text-xs font-semibold text-[#050505] hover:bg-[#D97706]"
+                    class="inline-flex h-9 items-center gap-1 rounded-md bg-[#F59E0B] px-3 text-xs font-semibold text-[#09090B] hover:bg-[#D97706]"
                   >
                     <Phone class="h-3.5 w-3.5" />
                     <span>Gọi</span>
@@ -719,7 +719,7 @@ function startNewBooking(): void {
                     :href="`https://zalo.me/${line.id}`"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex h-9 items-center rounded-md border border-white/15 bg-[#0C0C0E] px-2.5 text-xs font-medium text-[#F5F5F5] hover:border-[#F59E0B]/60"
+                    class="inline-flex h-9 items-center rounded-md border border-white/15 bg-[#111114] px-2.5 text-xs font-medium text-[#F5F5F5] hover:border-[#F59E0B]/60"
                     @click="copyAndPrepareZalo(formatQuoteAsText())"
                   >
                     Zalo
@@ -737,7 +737,7 @@ function startNewBooking(): void {
           </div>
 
           <!-- Synced Configuration Summary -->
-          <div class="rounded-xl border border-white/10 bg-[#0C0C0E] p-6">
+          <div class="rounded-xl border border-white/10 bg-[#111114] p-6">
             <p class="text-xs font-medium text-[#F59E0B]">Cấu hình đang đồng bộ</p>
             <div v-if="selectedPackage" class="mt-3 space-y-3">
               <h3 class="text-lg font-semibold text-[#F5F5F5]">{{ selectedPackage.name }}</h3>
@@ -766,7 +766,7 @@ function startNewBooking(): void {
           <!-- Saved Bookings History -->
           <div
             v-if="savedBookings.length > 0"
-            class="rounded-xl border border-white/10 bg-[#0C0C0E] p-6"
+            class="rounded-xl border border-white/10 bg-[#111114] p-6"
           >
             <h3 class="text-sm font-semibold text-[#F5F5F5]">
               Lịch đặt gần đây trên thiết bị này ({{ savedBookings.length }})

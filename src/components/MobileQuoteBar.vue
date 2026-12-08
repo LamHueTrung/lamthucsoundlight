@@ -60,7 +60,7 @@ onUnmounted(() => {
   >
     <div
       v-if="showBottomBar"
-      class="fixed bottom-0 left-0 right-0 z-30 border-t border-white/15 bg-[#0C0C0E]/95 px-4 pt-2.5 pb-[max(env(safe-area-inset-bottom,0px),10px)] backdrop-blur-md lg:hidden"
+      class="fixed bottom-0 left-0 right-0 z-30 border-t border-white/15 bg-[#111114]/95 px-4 pt-2.5 pb-[max(env(safe-area-inset-bottom,0px),10px)] backdrop-blur-md lg:hidden"
     >
       <div class="mx-auto flex max-w-xl items-center justify-between gap-2.5">
         <button
@@ -91,7 +91,7 @@ onUnmounted(() => {
 
         <button
           type="button"
-          class="inline-flex h-11 shrink-0 items-center justify-center rounded-lg bg-[#F59E0B] px-4 text-xs font-semibold text-[#050505] transition-transform duration-150 active:scale-[0.97] active:bg-[#D97706] whitespace-nowrap cursor-pointer"
+          class="inline-flex h-11 shrink-0 items-center justify-center rounded-lg bg-[#F59E0B] px-4 text-xs font-semibold text-[#09090B] transition-transform duration-150 active:scale-[0.97] active:bg-[#D97706] whitespace-nowrap cursor-pointer"
           @click="goToBooking"
         >
           Đặt lịch ngay
@@ -118,12 +118,12 @@ onUnmounted(() => {
         aria-label="Chi tiết bảng dự toán"
         @click.self="mobileQuoteDrawerOpen = false"
       >
-        <div class="max-h-[85svh] w-full overflow-y-auto rounded-t-2xl border-t border-white/15 bg-[#050505] px-4 pt-4 pb-[max(env(safe-area-inset-bottom,0px),16px)]">
+        <div class="max-h-[85svh] w-full overflow-y-auto rounded-t-2xl border-t border-white/15 bg-[#09090B] px-4 pt-4 pb-[max(env(safe-area-inset-bottom,0px),16px)]">
           <div class="mb-3 flex items-center justify-between px-1">
             <span class="text-sm font-semibold text-[#F5F5F5]">Tóm tắt dự toán</span>
             <button
               type="button"
-              class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#0C0C0E] text-[#F5F5F5] active:scale-[0.96] cursor-pointer"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#111114] text-[#F5F5F5] active:scale-[0.96] cursor-pointer"
               aria-label="Đóng bảng dự toán"
               @click="mobileQuoteDrawerOpen = false"
             >

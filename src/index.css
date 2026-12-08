@@ -3,18 +3,19 @@
 @theme {
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-obsidian-bg: #050505;
-  --color-obsidian-surface: #0C0C0E;
-  --color-obsidian-elevated: #16161A;
+  --color-obsidian-bg: #09090B;
+  --color-obsidian-surface: #111114;
+  --color-obsidian-elevated: #18181B;
   --color-obsidian-accent: #F59E0B;
   --color-obsidian-accent-hover: #D97706;
+  --color-obsidian-gold-soft: #FDE68A;
   --color-obsidian-text: #F5F5F5;
   --color-obsidian-muted: #A1A1AA;
 }
 
 @layer base {
   html {
-    background-color: #050505;
+    background-color: #09090B;
     color: #F5F5F5;
     font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
     scroll-behavior: auto;
@@ -22,7 +23,7 @@
   }
 
   body {
-    background-color: #050505;
+    background-color: #09090B;
     color: #F5F5F5;
     overflow-x: hidden;
     letter-spacing: 0.005em;
@@ -55,10 +56,23 @@
 }
 
 .obsidian-glass {
-  background: rgba(12, 12, 14, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(9, 9, 11, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 1023px) {
+  .obsidian-glass {
+    background: rgba(9, 9, 11, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+}
+
+.obsidian-gold-ring {
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 12px 32px -12px rgba(245, 158, 11, 0.25);
 }
 
 .obsidian-border {
